@@ -187,6 +187,3 @@ allowed_character_ids = [715529239, 715529239, 715529239]
 
 [ui]
     show_sde_version = true # footer below the legal notice
-
-[eve_sso]
-    client_id = "f9aae67fb3af430db7242e1f2
