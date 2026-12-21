@@ -184,13 +184,4 @@
     show_sde_version = true # footer below the legal notice
 
 [eve_sso]
-    client_id = "f9aae67fb3af430db7242e1f26d46f1d"
-    callback_url = "https://wcmkts.streamlit.app/admin_login"
-    allowed_character_ids = [1387156123, 2116257395, 2122420464]
-
-[admin]
-    write_target = "remote" #remote or local
-    session_ttl_minutes = 480
-    oauth_state_ttl_minutes = 15
-
-
+    client_id = "f9aae67fb3af430db7242e1f2
