@@ -1,5 +1,10 @@
 # Winter Coalition Market Stats Settings
 #doctrine role catagoriezation used with doctrine_report page.
+[eve_sso]
+client_id = "34b0ec4d097c46f09b5afc52901976c1"
+callback_url = "https://seveys-market.streamlit.app/admin_login"
+allowed_character_ids = [715529239, 715529239, 715529239]
+
 [ship_roles]
     # DPS - Primary damage dealers
     dps = [
