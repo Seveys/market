@@ -1,0 +1,391 @@
+[1mdiff --git a/settings.toml b/settings.toml[m
+[1mindex b8d18a2..41d1a17 100644[m
+[1m--- a/settings.toml[m
+[1m+++ b/settings.toml[m
+[36m@@ -1,193 +1,193 @@[m
+[31m-# Winter Coalition Market Stats Settings[m
+[31m-#doctrine role catagoriezation used with doctrine_report page.[m
+[31m-[eve_sso][m
+[31m-<<<<<<< HEAD[m
+[31m-client_id = "34b0ec4d097c46f09b5afc52901976c1"[m
+[31m-=======[m
+[31m-client_id = "a464f0de08d04300b3d84cd431df4511"[m
+[31m->>>>>>> 090019fba52b74b1a41b96b35737def4e205cfd6[m
+[31m-callback_url = "https://seveys-market.streamlit.app/admin_login"[m
+[31m-allowed_character_ids = [715529239, 715529239, 715529239][m
+[31m-[m
+[31m-[ship_roles][m
+[31m-    # DPS - Primary damage dealers[m
+[31m-    dps = [[m
+[31m-        'Hurricane', 'Hurricane Fleet Issue', 'Ferox', 'Zealot', 'Purifier', 'Tornado', 'Oracle',[m
+[31m-        'Harbinger', 'Brutix', 'Myrmidon', 'Talos', 'Naga', 'Rokh',[m
+[31m-        'Megathron', 'Hyperion', 'Dominix', 'Raven', 'Scorpion Navy Issue',[m
+[31m-        'Raven Navy Issue', 'Typhoon', 'Tempest', 'Maelstrom', 'Abaddon',[m
+[31m-        'Apocalypse', 'Armageddon', 'Rifter', 'Punisher', 'Merlin', 'Incursus',[m
+[31m-        'Bellicose', 'Nightmare', 'Retribution', 'Vengeance', 'Exequror Navy Issue',[m
+[31m-        'Hound', 'Nemesis', 'Manticore', 'Moa', 'Harpy', 'Tempest Fleet Issue',[m
+[31m-        'Cyclone Fleet Issue', 'Kikimora', 'Apocalypse Navy Issue', 'Muninn'[m
+[31m-    ][m
+[31m-[m
+[31m-    # Logi - Logistics/healing ships[m
+[31m-    logi = [[m
+[31m-        'Osprey', 'Guardian', 'Basilisk', 'Scimitar', 'Oneiros',[m
+[31m-        'Burst', 'Bantam', 'Inquisitor', 'Navitas', 'Zarmazd', 'Deacon', 'Thalia', 'Kirin'[m
+[31m-    ][m
+[31m-[m
+[31m-    # Links - Command ships and fleet booster ships[m
+[31m-    links = [[m
+[31m-        'Claymore', 'Cyclone', 'Sleipnir', 'Nighthawk',[m
+[31m-        'Damnation', 'Astarte', 'Command Destroyer', 'Bifrost', 'Pontifex',[m
+[31m-        'Stork', 'Magus', 'Hecate', 'Confessor', 'Jackdaw', 'Eos'[m
+[31m-    ][m
+[31m-[m
+[31m-    # Support - EWAR, tackle, interdiction, etc.[m
+[31m-    support = [[m
+[31m-        'Sabre', 'Stiletto', 'Malediction', 'Huginn', 'Rapier', 'Falcon',[m
+[31m-        'Blackbird', 'Celestis', 'Arbitrator', 'Vigil',[m
+[31m-        'Griffin', 'Maulus', 'Crucifier', 'Heretic', 'Flycatcher',[m
+[31m-        'Eris', 'Dictor', 'Hictor', 'Broadsword', 'Phobos', 'Onyx',[m
+[31m-        'Crow', 'Claw', 'Crusader', 'Taranis', 'Atron', 'Slasher',[m
+[31m-        'Executioner', 'Condor', 'Svipul', 'Porpoise', 'Nereus', 'Devoter'[m
+[31m-    ][m
+[31m-[m
+[31m-    # Special cases: Map Ship Name -> { Fit ID -> Role }[m
+[31m-    # Some ships can serve different roles depending on their fitting[m
+[31m-    [ship_roles.special_cases.Vulture][m
+[31m-        "369" = "DPS"[m
+[31m-        "475" = "Links"[m
+[31m-[m
+[31m-    [ship_roles.special_cases.Deimos][m
+[31m-        "202" = "DPS"[m
+[31m-        "330" = "Support"[m
+[31m-    [m
+[31m-    [ship_roles.special_cases.Drake][m
+[31m-        "39" = "Links"[m
+[31m-        "114" = "Links"[m
+[31m-        "288" = "Support"[m
+[31m-[m
+[31m-# Preferred fits for ships with multiple variants[m
+[31m-# Maps type_id (as string key) -> fit_id for stock display purposes[m
+[31m-[preferred_fits][m
+[31m-    # Ferox Navy Issue[m
+[31m-    "72812" = 473[m
+[31m-    # Hurricane Fleet Issue[m
+[31m-    "33157" = 494[m
+[31m-[m
+[31m-[m
+[31m-# Market configurations[m
+[31m-# REMINDER when adding/renaming a hub: its database_alias must ALSO be registered[m
+[31m-# in [db_paths] (alias -> file),[m
+[31m-# and turso_secret_key needs a matching section in .streamlit/secrets.toml.[m
+[31m-# Guard test: uv run pytest tests/test_settings_toml.py[m
+[31m-[markets.primary][m
+[31m-    name = "4-HWWF - WinterCo Central Station"[m
+[31m-    short_name = "4H"[m
+[31m-    region_id = 10000003[m
+[31m-    system_id = 30000240[m
+[31m-    structure_id = 1053970513596[m
+[31m-    database_alias = "wcmktnewkeep"[m
+[31m-    database_file = "wcmktnewkeep.db"[m
+[31m-    turso_secret_key = "wcmktnewkeep_turso"[m
+[31m-    [m
+[31m-[markets.deployment][m
+[31m-    name = "X47L-Q - Rogue Threshold"[m
+[31m-    short_name = "X47"[m
+[31m-    region_id = 10000023[m
+[31m-    system_id = 30001967[m
+[31m-    structure_id = 1041669946862[m
+[31m-    database_alias = "wcmktnorth"[m
+[31m-    database_file = "wcmktnorth2.db"[m
+[31m-    turso_secret_key = "wcmktnorth_turso"[m
+[31m-[m
+[31m-[markets.market3][m
+[31m-    name = "BKG-Q2 - Insidious Prime"[m
+[31m-    short_name = "BKG"[m
+[31m-    region_id = 10000055  # Branch[m
+[31m-    system_id = 30004333 # BKG-Q2[m
+[31m-    structure_id = 1032721770598 # Insidious Prime[m
+[31m-    database_alias = "wcmktbkg"[m
+[31m-    database_file = "wcmktbkg.db"[m
+[31m-    turso_secret_key = "market3_turso"[m
+[31m-[m
+[31m-# Maps faction modules to identical substitutes in fit supply calculations. [m
+[31m-[module_strategy][m
+[31m-  use_equivalent = true[m
+[31m-[m
+[31m-# Use to mirror doctrine assignments for two markets. [m
+[31m-[doctrine_override][m
+[31m-    doctrine_override_enabled = true[m
+[31m-    override_market_alias = 'wcmktbkg'[m
+[31m-    use_market_key = 'primary'[m
+[31m-[m
+[31m-# database configurations, including utility databases other than for markets.[m
+[31m-# Every [markets.*] database_alias must have an entry here (see reminder above).[m
+[31m-[db_paths][m
+[31m-    "wcmktnorth" = "wcmktnorth2.db"[m
+[31m-    "sde" = "sdelite2.db"[m
+[31m-    "build_cost" = "buildcost.db"[m
+[31m-    "wcmkttest" = "wcmkttest.db"[m
+[31m-    "wcmktnewkeep" = "wcmktnewkeep.db"[m
+[31m-    "wcmktbkg" = "wcmktbkg.db"[m
+[31m-[m
+[31m-[db_turso_keys][m
+[31m-    "sde" = "sdelite2_turso"[m
+[31m-    "build_cost" = "buildcost_turso"[m
+[31m-[m
+[31m-# Shared (non-market) databases included in the periodic 600s pull check.[m
+[31m-# Market hub aliases are always checked and must NOT be listed here.[m
+[31m-# sde is cold-start-only by design.[m
+[31m-[sync][m
+[31m-    periodic_sync_aliases = ["build_cost"][m
+[31m-[m
+[31m-[env_db_aliases][m
+[31m-    "prod" = "wcmktnewkeep"[m
+[31m-    "dev" = "wcmkttest"[m
+[31m-[m
+[31m-[env][m
+[31m-    env = "prod"[m
+[31m-    log_level = "INFO" #INFO or DEBUG (case sensitive)[m
+[31m-[m
+[31m-[market][m
+[31m-    name = "4-HWWF"[m
+[31m-    short_name = "4H-New"[m
+[31m-[m
+[31m-[import_helper][m
+[31m-    default_shipping_cost = 445[m
+[31m-[m
+[31m-[pricer][m
+[31m-    # The "above Jita" row filter keeps items whose local sell price is more[m
+[31m-    # than this percent of the Jita sell price.[m
+[31m-    above_jita_pct = 120[m
+[31m-    stock_critical_pct = 20[m
+[31m-    stock_healthy_min_pct = 80[m
+[31m-    # Per-request timeout for the Fuzzwork fallback that prices items missing[m
+[31m-    # from jita_prices. The first failed request skips the remaining chunks.[m
+[31m-    fuzzwork_timeout_seconds = 5[m
+[31m-[m
+[31m-# Stock as a percent of doctrine target. Each band has one cell colour and one[m
+[31m-# icon; the Pricer tables and the "Stock Status" help text read them from here.[m
+[31m-[pricer.stock_colors][m
+[31m-    critical = "#991b1b"[m
+[31m-    understocked = "#9a3412"[m
+[31m-    healthy = "#166534"[m
+[31m-[m
+[31m-[pricer.stock_icons][m
+[31m-    critical = "🔴"[m
+[31m-    understocked = "🟠"[m
+[31m-    healthy = "🟢"[m
+[31m-[m
+[31m-[hit_list][m
+[31m-    # Days of sales the Hit List's coverage column restocks to. The page offers[m
+[31m-    # each option; default_coverage_days must be one of them.[m
+[31m-    coverage_day_options = [7, 14, 30][m
+[31m-    default_coverage_days = 14[m
+[31m-[m
+[31m-[build_costs][m
+[31m-    # Material breakdown shows this structure when no compare structure is selected[m
+[31m-    # and it is among the results (4-HWWF - WinterCo. Construction Center).[m
+[31m-    default_material_structure_id = 1035603743755[m
+[31m-    # Structures left out of standard capital builds even though a shipyard[m
+[31m-    # flag would qualify them. Supercapital builds are unaffected.[m
+[31m-    # 1046452498926 = C-J7CR - New Super No Cap[m
+[31m-    no_capital_structure_ids = [1046452498926][m
+[31m-[m
+[31m-[i18n][m
+[31m-    default_language = "en"[m
+[31m-[m
+[31m-[ui][m
+[31m-    show_sde_version = true # footer below the legal notice[m
+[32m+[m[32m# Winter Coalition Market Stats Settings[m[41m[m
+[32m+[m[32m#doctrine role catagoriezation used with doctrine_report page.[m[41m[m
+[32m+[m[32m[eve_sso][m[41m[m
+[32m+[m[32m<<<<<<< HEAD[m[41m[m
+[32m+[m[32mclient_id = "34b0ec4d097c46f09b5afc52901976c1"[m[41m[m
+[32m+[m[32m=======[m[41m[m
+[32m+[m[32mclient_id = "a464f0de08d04300b3d84cd431df4511"[m[41m[m
+[32m+[m[32m>>>>>>> 090019fba52b74b1a41b96b35737def4e205cfd6[m[41m[m
+[32m+[m[32mcallback_url = "https://seveys-market.streamlit.app/admin_login"[m[41m[m
+[32m+[m[32mallowed_character_ids = [715529239, 715529239, 715529239][m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[ship_roles][m[41m[m
+[32m+[m[32m    # DPS - Primary damage dealers[m[41m[m
+[32m+[m[32m    dps = [[m[41m[m
+[32m+[m[32m        'Hurricane', 'Hurricane Fleet Issue', 'Ferox', 'Zealot', 'Purifier', 'Tornado', 'Oracle',[m[41m[m
+[32m+[m[32m        'Harbinger', 'Brutix', 'Myrmidon', 'Talos', 'Naga', 'Rokh',[m[41m[m
+[32m+[m[32m        'Megathron', 'Hyperion', 'Dominix', 'Raven', 'Scorpion Navy Issue',[m[41m[m
+[32m+[m[32m        'Raven Navy Issue', 'Typhoon', 'Tempest', 'Maelstrom', 'Abaddon',[m[41m[m
+[32m+[m[32m        'Apocalypse', 'Armageddon', 'Rifter', 'Punisher', 'Merlin', 'Incursus',[m[41m[m
+[32m+[m[32m        'Bellicose', 'Nightmare', 'Retribution', 'Vengeance', 'Exequror Navy Issue',[m[41m[m
+[32m+[m[32m        'Hound', 'Nemesis', 'Manticore', 'Moa', 'Harpy', 'Tempest Fleet Issue',[m[41m[m
+[32m+[m[32m        'Cyclone Fleet Issue', 'Kikimora', 'Apocalypse Navy Issue', 'Muninn'[m[41m[m
+[32m+[m[32m    ][m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m    # Logi - Logistics/healing ships[m[41m[m
+[32m+[m[32m    logi = [[m[41m[m
+[32m+[m[32m        'Osprey', 'Guardian', 'Basilisk', 'Scimitar', 'Oneiros',[m[41m[m
+[32m+[m[32m        'Burst', 'Bantam', 'Inquisitor', 'Navitas', 'Zarmazd', 'Deacon', 'Thalia', 'Kirin'[m[41m[m
+[32m+[m[32m    ][m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m    # Links - Command ships and fleet booster ships[m[41m[m
+[32m+[m[32m    links = [[m[41m[m
+[32m+[m[32m        'Claymore', 'Cyclone', 'Sleipnir', 'Nighthawk',[m[41m[m
+[32m+[m[32m        'Damnation', 'Astarte', 'Command Destroyer', 'Bifrost', 'Pontifex',[m[41m[m
+[32m+[m[32m        'Stork', 'Magus', 'Hecate', 'Confessor', 'Jackdaw', 'Eos'[m[41m[m
+[32m+[m[32m    ][m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m    # Support - EWAR, tackle, interdiction, etc.[m[41m[m
+[32m+[m[32m    support = [[m[41m[m
+[32m+[m[32m        'Sabre', 'Stiletto', 'Malediction', 'Huginn', 'Rapier', 'Falcon',[m[41m[m
+[32m+[m[32m        'Blackbird', 'Celestis', 'Arbitrator', 'Vigil',[m[41m[m
+[32m+[m[32m        'Griffin', 'Maulus', 'Crucifier', 'Heretic', 'Flycatcher',[m[41m[m
+[32m+[m[32m        'Eris', 'Dictor', 'Hictor', 'Broadsword', 'Phobos', 'Onyx',[m[41m[m
+[32m+[m[32m        'Crow', 'Claw', 'Crusader', 'Taranis', 'Atron', 'Slasher',[m[41m[m
+[32m+[m[32m        'Executioner', 'Condor', 'Svipul', 'Porpoise', 'Nereus', 'Devoter'[m[41m[m
+[32m+[m[32m    ][m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m    # Special cases: Map Ship Name -> { Fit ID -> Role }[m[41m[m
+[32m+[m[32m    # Some ships can serve different roles depending on their fitting[m[41m[m
+[32m+[m[32m    [ship_roles.special_cases.Vulture][m[41m[m
+[32m+[m[32m        "369" = "DPS"[m[41m[m
+[32m+[m[32m        "475" = "Links"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m    [ship_roles.special_cases.Deimos][m[41m[m
+[32m+[m[32m        "202" = "DPS"[m[41m[m
+[32m+[m[32m        "330" = "Support"[m[41m[m
+[32m+[m[41m    [m
+[32m+[m[32m    [ship_roles.special_cases.Drake][m[41m[m
+[32m+[m[32m        "39" = "Links"[m[41m[m
+[32m+[m[32m        "114" = "Links"[m[41m[m
+[32m+[m[32m        "288" = "Support"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m# Preferred fits for ships with multiple variants[m[41m[m
+[32m+[m[32m# Maps type_id (as string key) -> fit_id for stock display purposes[m[41m[m
+[32m+[m[32m[preferred_fits][m[41m[m
+[32m+[m[32m    # Ferox Navy Issue[m[41m[m
+[32m+[m[32m    "72812" = 473[m[41m[m
+[32m+[m[32m    # Hurricane Fleet Issue[m[41m[m
+[32m+[m[32m    "33157" = 494[m[41m[m
+[32m+[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m# Market configurations[m[41m[m
+[32m+[m[32m# REMINDER when adding/renaming a hub: its database_alias must ALSO be registered[m[41m[m
+[32m+[m[32m# in [db_paths] (alias -> file),[m[41m[m
+[32m+[m[32m# and turso_secret_key needs a matching section in .streamlit/secrets.toml.[m[41m[m
+[32m+[m[32m# Guard test: uv run pytest tests/test_settings_toml.py[m[41m[m
+[32m+[m[32m[markets.primary][m[41m[m
+[32m+[m[32m    name = "4-HWWF - WinterCo Central Station"[m[41m[m
+[32m+[m[32m    short_name = "4H"[m[41m[m
+[32m+[m[32m    region_id = 10000003[m[41m[m
+[32m+[m[32m    system_id = 30000240[m[41m[m
+[32m+[m[32m    structure_id = 1053970513596[m[41m[m
+[32m+[m[32m    database_alias = "wcmktnewkeep"[m[41m[m
+[32m+[m[32m    database_file = "wcmktnewkeep.db"[m[41m[m
+[32m+[m[32m    turso_secret_key = "wcmktnewkeep_turso"[m[41m[m
+[32m+[m[41m    [m
+[32m+[m[32m[markets.deployment][m[41m[m
+[32m+[m[32m    name = "X47L-Q - Rogue Threshold"[m[41m[m
+[32m+[m[32m    short_name = "X47"[m[41m[m
+[32m+[m[32m    region_id = 10000023[m[41m[m
+[32m+[m[32m    system_id = 30001967[m[41m[m
+[32m+[m[32m    structure_id = 1041669946862[m[41m[m
+[32m+[m[32m    database_alias = "wcmktnorth"[m[41m[m
+[32m+[m[32m    database_file = "wcmktnorth2.db"[m[41m[m
+[32m+[m[32m    turso_secret_key = "wcmktnorth_turso"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[markets.market3][m[41m[m
+[32m+[m[32m    name = "BKG-Q2 - Insidious Prime"[m[41m[m
+[32m+[m[32m    short_name = "BKG"[m[41m[m
+[32m+[m[32m    region_id = 10000055  # Branch[m[41m[m
+[32m+[m[32m    system_id = 30004333 # BKG-Q2[m[41m[m
+[32m+[m[32m    structure_id = 1032721770598 # Insidious Prime[m[41m[m
+[32m+[m[32m    database_alias = "wcmktbkg"[m[41m[m
+[32m+[m[32m    database_file = "wcmktbkg.db"[m[41m[m
+[32m+[m[32m    turso_secret_key = "market3_turso"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m# Maps faction modules to identical substitutes in fit supply calculations.[m[41m [m
+[32m+[m[32m[module_strategy][m[41m[m
+[32m+[m[32m  use_equivalent = true[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m# Use to mirror doctrine assignments for two markets.[m[41m [m
+[32m+[m[32m[doctrine_override][m[41m[m
+[32m+[m[32m    doctrine_override_enabled = true[m[41m[m
+[32m+[m[32m    override_market_alias = 'wcmktbkg'[m[41m[m
+[32m+[m[32m    use_market_key = 'primary'[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m# database configurations, including utility databases other than for markets.[m[41m[m
+[32m+[m[32m# Every [markets.*] database_alias must have an entry here (see reminder above).[m[41m[m
+[32m+[m[32m[db_paths][m[41m[m
+[32m+[m[32m    "wcmktnorth" = "wcmktnorth2.db"[m[41m[m
+[32m+[m[32m    "sde" = "sdelite2.db"[m[41m[m
+[32m+[m[32m    "build_cost" = "buildcost.db"[m[41m[m
+[32m+[m[32m    "wcmkttest" = "wcmkttest.db"[m[41m[m
+[32m+[m[32m    "wcmktnewkeep" = "wcmktnewkeep.db"[m[41m[m
+[32m+[m[32m    "wcmktbkg" = "wcmktbkg.db"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[db_turso_keys][m[41m[m
+[32m+[m[32m    "sde" = "sdelite2_turso"[m[41m[m
+[32m+[m[32m    "build_cost" = "buildcost_turso"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m# Shared (non-market) databases included in the periodic 600s pull check.[m[41m[m
+[32m+[m[32m# Market hub aliases are always checked and must NOT be listed here.[m[41m[m
+[32m+[m[32m# sde is cold-start-only by design.[m[41m[m
+[32m+[m[32m[sync][m[41m[m
+[32m+[m[32m    periodic_sync_aliases = ["build_cost"][m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[env_db_aliases][m[41m[m
+[32m+[m[32m    "prod" = "wcmktnewkeep"[m[41m[m
+[32m+[m[32m    "dev" = "wcmkttest"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[env][m[41m[m
+[32m+[m[32m    env = "prod"[m[41m[m
+[32m+[m[32m    log_level = "INFO" #INFO or DEBUG (case sensitive)[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[market][m[41m[m
+[32m+[m[32m    name = "4-HWWF"[m[41m[m
+[32m+[m[32m    short_name = "4H-New"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[import_helper][m[41m[m
+[32m+[m[32m    default_shipping_cost = 445[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[pricer][m[41m[m
+[32m+[m[32m    # The "above Jita" row filter keeps items whose local sell price is more[m[41m[m
+[32m+[m[32m    # than this percent of the Jita sell price.[m[41m[m
+[32m+[m[32m    above_jita_pct = 120[m[41m[m
+[32m+[m[32m    stock_critical_pct = 20[m[41m[m
+[32m+[m[32m    stock_healthy_min_pct = 80[m[41m[m
+[32m+[m[32m    # Per-request timeout for the Fuzzwork fallback that prices items missing[m[41m[m
+[32m+[m[32m    # from jita_prices. The first failed request skips the remaining chunks.[m[41m[m
+[32m+[m[32m    fuzzwork_timeout_seconds = 5[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m# Stock as a percent of doctrine target. Each band has one cell colour and one[m[41m[m
+[32m+[m[32m# icon; the Pricer tables and the "Stock Status" help text read them from here.[m[41m[m
+[32m+[m[32m[pricer.stock_colors][m[41m[m
+[32m+[m[32m    critical = "#991b1b"[m[41m[m
+[32m+[m[32m    understocked = "#9a3412"[m[41m[m
+[32m+[m[32m    healthy = "#166534"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[pricer.stock_icons][m[41m[m
+[32m+[m[32m    critical = "🔴"[m[41m[m
+[32m+[m[32m    understocked = "🟠"[m[41m[m
+[32m+[m[32m    healthy = "🟢"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[hit_list][m[41m[m
+[32m+[m[32m    # Days of sales the Hit List's coverage column restocks to. The page offers[m[41m[m
+[32m+[m[32m    # each option; default_coverage_days must be one of them.[m[41m[m
+[32m+[m[32m    coverage_day_options = [7, 14, 30][m[41m[m
+[32m+[m[32m    default_coverage_days = 14[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[build_costs][m[41m[m
+[32m+[m[32m    # Material breakdown shows this structure when no compare structure is selected[m[41m[m
+[32m+[m[32m    # and it is among the results (4-HWWF - WinterCo. Construction Center).[m[41m[m
+[32m+[m[32m    default_material_structure_id = 1035603743755[m[41m[m
+[32m+[m[32m    # Structures left out of standard capital builds even though a shipyard[m[41m[m
+[32m+[m[32m    # flag would qualify them. Supercapital builds are unaffected.[m[41m[m
+[32m+[m[32m    # 1046452498926 = C-J7CR - New Super No Cap[m[41m[m
+[32m+[m[32m    no_capital_structure_ids = [1046452498926][m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[i18n][m[41m[m
+[32m+[m[32m    default_language = "en"[m[41m[m
+[32m+[m[41m[m
+[32m+[m[32m[ui][m[41m[m
+[32m+[m[32m    show_sde_version = true # footer below the legal notice[m[41m[m

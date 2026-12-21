@@ -1,0 +1,193 @@
+# Winter Coalition Market Stats Settings
+#doctrine role catagoriezation used with doctrine_report page.
+[eve_sso]
+<<<<<<< HEAD
+client_id = "34b0ec4d097c46f09b5afc52901976c1"
+=======
+client_id = "a464f0de08d04300b3d84cd431df4511"
+>>>>>>> 090019fba52b74b1a41b96b35737def4e205cfd6
+callback_url = "https://seveys-market.streamlit.app/admin_login"
+allowed_character_ids = [715529239, 715529239, 715529239]
+
+[ship_roles]
+    # DPS - Primary damage dealers
+    dps = [
+        'Hurricane', 'Hurricane Fleet Issue', 'Ferox', 'Zealot', 'Purifier', 'Tornado', 'Oracle',
+        'Harbinger', 'Brutix', 'Myrmidon', 'Talos', 'Naga', 'Rokh',
+        'Megathron', 'Hyperion', 'Dominix', 'Raven', 'Scorpion Navy Issue',
+        'Raven Navy Issue', 'Typhoon', 'Tempest', 'Maelstrom', 'Abaddon',
+        'Apocalypse', 'Armageddon', 'Rifter', 'Punisher', 'Merlin', 'Incursus',
+        'Bellicose', 'Nightmare', 'Retribution', 'Vengeance', 'Exequror Navy Issue',
+        'Hound', 'Nemesis', 'Manticore', 'Moa', 'Harpy', 'Tempest Fleet Issue',
+        'Cyclone Fleet Issue', 'Kikimora', 'Apocalypse Navy Issue', 'Muninn'
+    ]
+
+    # Logi - Logistics/healing ships
+    logi = [
+        'Osprey', 'Guardian', 'Basilisk', 'Scimitar', 'Oneiros',
+        'Burst', 'Bantam', 'Inquisitor', 'Navitas', 'Zarmazd', 'Deacon', 'Thalia', 'Kirin'
+    ]
+
+    # Links - Command ships and fleet booster ships
+    links = [
+        'Claymore', 'Cyclone', 'Sleipnir', 'Nighthawk',
+        'Damnation', 'Astarte', 'Command Destroyer', 'Bifrost', 'Pontifex',
+        'Stork', 'Magus', 'Hecate', 'Confessor', 'Jackdaw', 'Eos'
+    ]
+
+    # Support - EWAR, tackle, interdiction, etc.
+    support = [
+        'Sabre', 'Stiletto', 'Malediction', 'Huginn', 'Rapier', 'Falcon',
+        'Blackbird', 'Celestis', 'Arbitrator', 'Vigil',
+        'Griffin', 'Maulus', 'Crucifier', 'Heretic', 'Flycatcher',
+        'Eris', 'Dictor', 'Hictor', 'Broadsword', 'Phobos', 'Onyx',
+        'Crow', 'Claw', 'Crusader', 'Taranis', 'Atron', 'Slasher',
+        'Executioner', 'Condor', 'Svipul', 'Porpoise', 'Nereus', 'Devoter'
+    ]
+
+    # Special cases: Map Ship Name -> { Fit ID -> Role }
+    # Some ships can serve different roles depending on their fitting
+    [ship_roles.special_cases.Vulture]
+        "369" = "DPS"
+        "475" = "Links"
+
+    [ship_roles.special_cases.Deimos]
+        "202" = "DPS"
+        "330" = "Support"
+    
+    [ship_roles.special_cases.Drake]
+        "39" = "Links"
+        "114" = "Links"
+        "288" = "Support"
+
+# Preferred fits for ships with multiple variants
+# Maps type_id (as string key) -> fit_id for stock display purposes
+[preferred_fits]
+    # Ferox Navy Issue
+    "72812" = 473
+    # Hurricane Fleet Issue
+    "33157" = 494
+
+
+# Market configurations
+# REMINDER when adding/renaming a hub: its database_alias must ALSO be registered
+# in [db_paths] (alias -> file),
+# and turso_secret_key needs a matching section in .streamlit/secrets.toml.
+# Guard test: uv run pytest tests/test_settings_toml.py
+[markets.primary]
+    name = "4-HWWF - WinterCo Central Station"
+    short_name = "4H"
+    region_id = 10000003
+    system_id = 30000240
+    structure_id = 1053970513596
+    database_alias = "wcmktnewkeep"
+    database_file = "wcmktnewkeep.db"
+    turso_secret_key = "wcmktnewkeep_turso"
+    
+[markets.deployment]
+    name = "X47L-Q - Rogue Threshold"
+    short_name = "X47"
+    region_id = 10000023
+    system_id = 30001967
+    structure_id = 1041669946862
+    database_alias = "wcmktnorth"
+    database_file = "wcmktnorth2.db"
+    turso_secret_key = "wcmktnorth_turso"
+
+[markets.market3]
+    name = "BKG-Q2 - Insidious Prime"
+    short_name = "BKG"
+    region_id = 10000055  # Branch
+    system_id = 30004333 # BKG-Q2
+    structure_id = 1032721770598 # Insidious Prime
+    database_alias = "wcmktbkg"
+    database_file = "wcmktbkg.db"
+    turso_secret_key = "market3_turso"
+
+# Maps faction modules to identical substitutes in fit supply calculations. 
+[module_strategy]
+  use_equivalent = true
+
+# Use to mirror doctrine assignments for two markets. 
+[doctrine_override]
+    doctrine_override_enabled = true
+    override_market_alias = 'wcmktbkg'
+    use_market_key = 'primary'
+
+# database configurations, including utility databases other than for markets.
+# Every [markets.*] database_alias must have an entry here (see reminder above).
+[db_paths]
+    "wcmktnorth" = "wcmktnorth2.db"
+    "sde" = "sdelite2.db"
+    "build_cost" = "buildcost.db"
+    "wcmkttest" = "wcmkttest.db"
+    "wcmktnewkeep" = "wcmktnewkeep.db"
+    "wcmktbkg" = "wcmktbkg.db"
+
+[db_turso_keys]
+    "sde" = "sdelite2_turso"
+    "build_cost" = "buildcost_turso"
+
+# Shared (non-market) databases included in the periodic 600s pull check.
+# Market hub aliases are always checked and must NOT be listed here.
+# sde is cold-start-only by design.
+[sync]
+    periodic_sync_aliases = ["build_cost"]
+
+[env_db_aliases]
+    "prod" = "wcmktnewkeep"
+    "dev" = "wcmkttest"
+
+[env]
+    env = "prod"
+    log_level = "INFO" #INFO or DEBUG (case sensitive)
+
+[market]
+    name = "4-HWWF"
+    short_name = "4H-New"
+
+[import_helper]
+    default_shipping_cost = 445
+
+[pricer]
+    # The "above Jita" row filter keeps items whose local sell price is more
+    # than this percent of the Jita sell price.
+    above_jita_pct = 120
+    stock_critical_pct = 20
+    stock_healthy_min_pct = 80
+    # Per-request timeout for the Fuzzwork fallback that prices items missing
+    # from jita_prices. The first failed request skips the remaining chunks.
+    fuzzwork_timeout_seconds = 5
+
+# Stock as a percent of doctrine target. Each band has one cell colour and one
+# icon; the Pricer tables and the "Stock Status" help text read them from here.
+[pricer.stock_colors]
+    critical = "#991b1b"
+    understocked = "#9a3412"
+    healthy = "#166534"
+
+[pricer.stock_icons]
+    critical = "🔴"
+    understocked = "🟠"
+    healthy = "🟢"
+
+[hit_list]
+    # Days of sales the Hit List's coverage column restocks to. The page offers
+    # each option; default_coverage_days must be one of them.
+    coverage_day_options = [7, 14, 30]
+    default_coverage_days = 14
+
+[build_costs]
+    # Material breakdown shows this structure when no compare structure is selected
+    # and it is among the results (4-HWWF - WinterCo. Construction Center).
+    default_material_structure_id = 1035603743755
+    # Structures left out of standard capital builds even though a shipyard
+    # flag would qualify them. Supercapital builds are unaffected.
+    # 1046452498926 = C-J7CR - New Super No Cap
+    no_capital_structure_ids = [1046452498926]
+
+[i18n]
+    default_language = "en"
+
+[ui]
+    show_sde_version = true # footer below the legal notice
